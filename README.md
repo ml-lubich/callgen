@@ -251,11 +251,14 @@ build enforces rather than a claim.
 ```
 pytest -q
 ruff check .
+pip install -e .
+./examples/product-review/run.sh
 cd web && npm ci && npm test && npm run build
 ```
 
-CI runs the Python checks on Python 3.11–3.13 and the web tests plus production
-build on Node.js 22.
+The example command prepares the sample content consumed by the web build. CI
+runs the Python checks on Python 3.11–3.13 and the example-backed web tests and
+production build on Node.js 22.
 
 The template lives at `src/callgen/templates/page.html` and takes four markers:
 `/*__CONTENT__*/null`, `/*__TURNS__*/null`, `/*__METRICS__*/null` and
